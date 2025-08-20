@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Squashters Court Fitness</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#111111">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <img src="assets/logo.png" class="logo" alt="Squashters logo">
+      <div class="title">
+        <h1>Squashters Court Fitness</h1>
+        <p class="subtitle">Shuttle Run & Ghosting Timer</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="grid">
+        <label>Workout</label>
+        <select id="workoutType">
+          <option value="shuttle">Shuttle Run</option>
+          <option value="sixPoint">Ghosting – Six Point</option>
+          <option value="fourCorner">Ghosting – Four Corner</option>
+          <option value="star">Ghosting – Star</option>
+          <option value="random">Ghosting – Random</option>
+          <option value="custom">Ghosting – Custom</option>
+        </select>
+
+        <label>Sets</label>
+        <input type="number" id="sets" value="4" min="1" max="20" />
+
+        <label>Reps / set</label>
+        <input type="number" id="reps" value="10" min="1" max="60" />
+
+        <label>Work (s)</label>
+        <input type="number" id="workTime" value="20" min="5" max="300" />
+
+        <label>Rest (s)</label>
+        <input type="number" id="restTime" value="10" min="0" max="300" />
+
+        <label>Set Rest (s)</label>
+        <input type="number" id="setRest" value="60" min="0" max="600" />
+      </div>
+
+      <div id="customPatternWrap" class="custom-pattern hidden">
+        <label>Custom ghosting pattern (comma‑separated)</label>
+        <input id="customPattern" placeholder="Front-Left, Front-Right, Middle-Left, Middle-Right, Back-Left, Back-Right" />
+      </div>
+
+      <div class="toggles">
+        <label><input type="checkbox" id="voiceToggle" checked> Voice cues</label>
+        <label><input type="checkbox" id="beepToggle" checked> Beep</label>
+      </div>
+    </section>
+
+    <section class="status card">
+      <div class="chips">
+        <span id="chipSet">Set 1/4</span>
+        <span id="chipRep">Rep 1/10</span>
+        <span id="chipPhase">Prepare</span>
+      </div>
+      <div class="countdown" id="timer">10</div>
+      <div class="cue-title">Cue</div>
+      <div class="cue" id="instruction">Recover to the T</div>
+
+      <div class="actions">
+        <button id="startBtn">▶ Start</button>
+        <button id="pauseBtn">⏸ Pause</button>
+        <button id="skipBtn">⏭ Skip</button>
+        <button id="resetBtn" class="secondary">⟲ Reset</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="history-header">
+        <h3>Session History</h3>
+        <div>
+          <button id="exportBtn" class="secondary small">Export CSV</button>
+          <button id="clearHistoryBtn" class="secondary small">Clear</button>
+        </div>
+      </div>
+      <ul id="historyList" class="history-list"></ul>
+    </section>
+
+    <footer class="footer">© Squashters</footer>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js');
+      });
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
